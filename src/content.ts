@@ -43,7 +43,7 @@ export const profile = {
   title: 'Senior Software Engineer',
   // Shown as a badge at the top of the page. Set to '' to hide it.
   status: 'Open to Work',
-  lead: 'I design and build Java and Spring Boot backends that hold up in production. Most recently that has meant AI assistants that answer questions from documents and from live systems.',
+  lead: 'Senior backend engineer with 7+ years in Java and Spring Boot. I build microservices that stay fast and stable in production, and I recently designed and shipped two AI systems with Spring AI: a document question-answering (RAG) system and a tool-calling assistant built on an MCP server.',
   facts: [
     { label: 'Experience', value: '7+ Years' },
     { label: 'Domains', value: 'Banking, Healthcare, Retail' },
