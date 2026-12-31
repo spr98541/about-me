@@ -1,0 +1,240 @@
+// All the words on the site live in this file. Edit it, push, and the site updates.
+
+export type Statement = { id: string; text: string };
+
+export type Role = {
+  company: string;
+  location: string;
+  period: string;
+  domain: string;
+  title?: string;
+  statements: Statement[];
+};
+
+export type Skill = { name: string; evidence: string[] };
+
+export type SkillGroup = { title: string; note: string; skills: Skill[] };
+
+export type FlowStep = { id: string; label: string; detail: string };
+
+export type Project = {
+  id: string;
+  title: string;
+  where: string;
+  summary: string;
+  facts: { label: string; value: string }[];
+  steps: FlowStep[];
+};
+
+export type Speedup = {
+  title: string;
+  where: string;
+  how: string;
+  beforeSeconds: number;
+  afterSeconds: number;
+};
+
+export const profile = {
+  name: 'Sripathi Raja S',
+  title: 'Senior Software Engineer',
+  lead: 'I design and build Java and Spring Boot backends that hold up in production. Most recently that has meant AI assistants that answer questions from documents and from live systems.',
+  facts: [
+    { label: 'Experience', value: '7+ years' },
+    { label: 'Domains', value: 'Banking, healthcare, retail' },
+    { label: 'Based in', value: 'India' },
+    { label: 'Open to', value: 'Senior backend roles: on-site, remote or with relocation' },
+  ],
+  about: [
+    'I am a backend engineer who likes taking a problem from a blank page to production. I have built services from scratch, moved older systems to the cloud, and made slow things measurably faster.',
+    'People I work with rely on me to learn a new area quickly and to stay with a production problem until it is fixed. I also enjoy helping newer engineers find their feet, from understanding the business to getting their code through review.',
+  ],
+  // Put a file with this name in the public folder. If it is missing, no photo is shown.
+  photo: 'photo.jpg',
+};
+
+// Email and phone are not stored in this repository. They are read at build time from the
+// VITE_CONTACT_EMAIL and VITE_CONTACT_PHONE settings (see the README). A missing value is not shown.
+export const contact = {
+  email: import.meta.env.VITE_CONTACT_EMAIL || '',
+  phone: import.meta.env.VITE_CONTACT_PHONE || '',
+  // Add more links here later, for example:
+  // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/your-name' },
+  links: [] as { label: string; url: string }[],
+};
+
+export const site = {
+  // Visitor statistics through Vercel Web Analytics (no cookies). Set to false to turn off.
+  analytics: true,
+};
+
+export const projects: Project[] = [
+  {
+    id: 'documents',
+    title: 'Answers from policy documents',
+    where: 'Techstar Software Development, banking domain',
+    summary:
+      'A question-answering system over internal policy documents. I designed and built it largely on my own, from reading the documents in to returning an answer.',
+    facts: [
+      { label: 'My part', value: 'Design and build, end to end' },
+      { label: 'Status', value: 'In production' },
+      { label: 'Built with', value: 'Spring AI, Azure OpenAI, vector search' },
+    ],
+    steps: [
+      { id: 'docs', label: 'Documents', detail: 'PDF and Word files are taken in.' },
+      { id: 'parse', label: 'Parse', detail: 'Text is extracted from each file.' },
+      { id: 'chunk', label: 'Chunk', detail: 'Text is split into passages using a strategy I designed.' },
+      { id: 'index', label: 'Index', detail: 'Passages are embedded and stored for vector search.' },
+      { id: 'retrieve', label: 'Retrieve', detail: 'The closest passages are found for each question.' },
+      { id: 'answer', label: 'Answer', detail: 'Azure OpenAI writes the answer from those passages.' },
+    ],
+  },
+  {
+    id: 'assistant',
+    title: 'Plain-language questions over a live system',
+    where: 'Techstar Software Development, banking domain',
+    summary:
+      'An assistant that lets people ask about an internal business system in plain language. I built the MCP server that exposes backend operations as tools, and the tool-calling flow around it.',
+    facts: [
+      { label: 'My part', value: 'Design and build, end to end' },
+      { label: 'Status', value: 'In production' },
+      { label: 'Built with', value: 'Spring AI, MCP, Azure OpenAI' },
+    ],
+    steps: [
+      { id: 'ask', label: 'Question', detail: 'A user asks in everyday language.' },
+      { id: 'model', label: 'Model', detail: 'Azure OpenAI, through Spring AI, works out what is being asked.' },
+      { id: 'mcp', label: 'MCP server', detail: 'Backend operations are exposed to the model as tools.' },
+      { id: 'tools', label: 'Tool calls', detail: 'The model calls the tools it needs.' },
+      { id: 'system', label: 'System', detail: 'An internal business system returns the data.' },
+      { id: 'reply', label: 'Answer', detail: 'The result is rewritten in plain language.' },
+    ],
+  },
+];
+
+export const speedups: Speedup[] = [
+  {
+    title: 'Join-heavy search',
+    where: 'Quantiphi, PostgreSQL',
+    how: 'A materialised view over rarely changing data, refreshed outside working hours and when the data changes.',
+    beforeSeconds: 10,
+    afterSeconds: 3,
+  },
+  {
+    title: 'Multi-filter search',
+    where: 'Techstar, Azure SQL',
+    how: 'Indexes matched to the filters the search actually uses.',
+    beforeSeconds: 10,
+    afterSeconds: 5,
+  },
+];
+
+export const speedupNote = 'Approximate API response times, measured before and after each change.';
+
+export const roles: Role[] = [
+  {
+    company: 'Techstar Software Development',
+    location: 'Chennai',
+    period: 'Nov 2024 to present',
+    domain: 'Banking',
+    title: 'Senior Software Engineer',
+    statements: [
+      { id: 'c1', text: 'Designed and built, largely on my own, a question-answering system over internal policy documents using Spring AI, Azure OpenAI and vector search, from document ingestion (parsing and chunking) through to retrieval. It runs in production.' },
+      { id: 'c2', text: 'Built an MCP server and a tool-calling assistant that lets users ask about an internal business system in plain language; it calls backend tools and returns a readable answer. It runs in production.' },
+      { id: 'c3', text: 'Added conversation memory, answer-quality checks and safeguards for sensitive data to these systems.' },
+      { id: 'c4', text: 'Made a multi-filter search API about 50% faster by adding the Azure SQL indexes its filters needed.' },
+      { id: 'c12', text: 'Built REST microservices with Spring Boot, Spring MVC and Spring Cloud.' },
+      { id: 'c13', text: 'Applied Java concurrency where it mattered: StampedLock with optimistic reads, virtual threads limited by a semaphore for database calls, and CompletableFuture to chain the work.' },
+      { id: 'c6', text: 'Built a push notification service with Spring WebSocket and Redis Pub/Sub.' },
+      { id: 'c7', text: 'Set up messaging between services on Azure Service Bus, after proving the outbox pattern in a RabbitMQ proof of concept.' },
+      { id: 'c8', text: 'Built and manage API proxies in Apigee to enforce security standards.' },
+      { id: 'c9', text: 'Mentor three junior engineers, from business context and task breakdown through to testing and code review.' },
+      { id: 'c10', text: 'Trace and resolve production issues, with causes ranging from incorrect query logic to invalid reference data and third-party service failures.' },
+      { id: 'c11', text: 'Contributed forms, validation and new components to the React front end, working alongside front-end developers.' },
+    ],
+  },
+  {
+    company: 'Quantiphi Analytics Solutions',
+    location: 'Bangalore',
+    period: 'Oct 2021 to Nov 2024',
+    domain: 'Healthcare and life sciences',
+    statements: [
+      { id: 'q1', text: 'Built several microservices as part of migrating an on-premises monolith to a cloud architecture on Google Kubernetes Engine.' },
+      { id: 'q6', text: 'Made a join-heavy search API about 70% faster with a PostgreSQL materialised view, refreshed outside working hours and when the data changes.' },
+      { id: 'q7', text: 'Used fixed thread pools to run CPU-intensive image processing in parallel.' },
+      { id: 'q2', text: 'Curated and prepared DICOM medical-imaging data in Python for image-analysis applications, adapting images to each application’s requirements.' },
+      { id: 'q3', text: 'Built a reporting tool that collects performance data from Kubernetes and produces Excel reports.' },
+      { id: 'q5', text: 'Carried out functional and performance testing of the application.' },
+      { id: 'q4', text: 'Wrote API documentation and test cases, and presented demos to clients.' },
+    ],
+  },
+  {
+    company: 'Tata Consultancy Services',
+    location: 'Chennai',
+    period: 'Oct 2019 to Oct 2021',
+    domain: 'E-commerce and retail',
+    statements: [
+      { id: 't1', text: 'Built server-side features with Spring Boot, Spring Data JPA and Spring Security.' },
+      { id: 't2', text: 'Added application logging and fixed defects found through testing.' },
+    ],
+  },
+];
+
+// "evidence" lists the ids of the statements above that back each skill.
+// A skill with no evidence is shown as plain text and cannot be selected.
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Core',
+    note: 'What I work with day to day and can discuss in depth.',
+    skills: [
+      { name: 'Java 17 and 21', evidence: ['c13', 'q7', 'c12'] },
+      { name: 'Multithreading and concurrency', evidence: ['c13', 'q7'] },
+      { name: 'Spring Boot', evidence: ['c12', 'c6', 't1'] },
+      { name: 'Microservices', evidence: ['c12', 'q1'] },
+      { name: 'Spring AI', evidence: ['c1', 'c2'] },
+      { name: 'RAG and vector search', evidence: ['c1', 'c3'] },
+      { name: 'MCP and tool calling', evidence: ['c2'] },
+      { name: 'SQL tuning', evidence: ['c4', 'q6'] },
+      { name: 'Redis', evidence: ['c6'] },
+      { name: 'Azure', evidence: ['c1', 'c4', 'c7'] },
+      { name: 'Google Cloud', evidence: ['q1', 'q3'] },
+      { name: 'Messaging', evidence: ['c7', 'c6'] },
+      { name: 'Apigee', evidence: ['c8'] },
+      { name: 'Hibernate and JPA', evidence: ['t1'] },
+      { name: 'Spring Security', evidence: ['t1'] },
+      { name: 'Docker and GKE', evidence: ['q1', 'q3'] },
+      { name: 'Performance testing', evidence: ['q5'] },
+      { name: 'Python', evidence: ['q2'] },
+      { name: 'Mentoring and code review', evidence: ['c9'] },
+      { name: 'Kafka', evidence: [] },
+      { name: 'OAuth2 and JWT', evidence: [] },
+      { name: 'JUnit, Mockito and integration tests', evidence: [] },
+      { name: 'System design', evidence: [] },
+      { name: 'Monitoring and logs', evidence: [] },
+      { name: 'Agile and Scrum', evidence: [] },
+    ],
+  },
+  {
+    title: 'Also worked with',
+    note: 'Used on real work, in a supporting capacity.',
+    skills: [
+      { name: 'React', evidence: ['c11'] },
+      { name: 'RabbitMQ', evidence: ['c7'] },
+      { name: 'TypeScript and JavaScript', evidence: [] },
+      { name: 'MongoDB', evidence: [] },
+      { name: 'Kubernetes deployments', evidence: [] },
+      { name: 'CI/CD pipelines', evidence: [] },
+    ],
+  },
+  {
+    title: 'Currently deepening',
+    note: 'Where I am investing my learning time.',
+    skills: [{ name: 'AI engineering', evidence: [] }],
+  },
+];
+
+export const education = [
+  {
+    qualification: 'Bachelor of Computer Applications',
+    institution: 'K.C.S. Kasi Nadar College of Arts and Science, Chennai',
+    period: '2016 to 2019',
+  },
+];

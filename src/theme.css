@@ -1,0 +1,35 @@
+/*
+  Every colour, font and spacing value on the site comes from this file.
+  Change a value here and it changes everywhere, in both themes.
+*/
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f7f9;
+  --text: #111418;
+  --muted: #59616b;
+  --line: #d6dbe2;
+  --grid: rgba(17, 20, 24, 0.045);
+  --accent: #0a66d8;
+  --accent-contrast: #ffffff;
+  --highlight: #e7f0fc;
+
+  --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --page-width: 1040px;
+  --gap: 1.75rem;
+  --grid-size: 32px;
+}
+
+[data-theme='dark'] {
+  --bg: #0d0f12;
+  --surface: #15181c;
+  --text: #edeff2;
+  --muted: #9ba3ad;
+  --line: #2a2f36;
+  --grid: rgba(237, 239, 242, 0.04);
+  --accent: #4da3ff;
+  --accent-contrast: #0d0f12;
+  --highlight: #12263d;
+}
