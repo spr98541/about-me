@@ -14,7 +14,7 @@ export type Role = {
 export type Skill = { name: string; evidence: string[] };
 
 // "tone" picks the colour of the group's skills: see the tone rules in styles.css.
-export type SkillGroup = { title: string; note: string; tone: 'blue' | 'teal' | 'amber'; skills: Skill[] };
+export type SkillGroup = { title: string; note: string; tone: 'blue' | 'slate' | 'amber'; skills: Skill[] };
 
 export type FlowStep = { id: string; label: string; detail: string };
 
@@ -27,6 +27,9 @@ export type Project = {
   steps: FlowStep[];
 };
 
+// "figure" is optional: add a measured result such as 'About 40% Faster' when you have one.
+export type Practice = { title: string; where: string; what: string; outcome: string; figure?: string };
+
 export type Speedup = {
   title: string;
   where: string;
@@ -38,6 +41,8 @@ export type Speedup = {
 export const profile = {
   name: 'Sripathi Raja S',
   title: 'Senior Software Engineer',
+  // Shown as a badge at the top of the page. Set to '' to hide it.
+  status: 'Open to Work',
   lead: 'I design and build Java and Spring Boot backends that hold up in production. Most recently that has meant AI assistants that answer questions from documents and from live systems.',
   facts: [
     { label: 'Experience', value: '7+ Years' },
@@ -111,6 +116,27 @@ export const projects: Project[] = [
   },
 ];
 
+export const practices: Practice[] = [
+  {
+    title: 'Optimistic Reads for Hot Data',
+    where: 'Techstar, Banking Domain',
+    what: 'Reference data that almost every request reads, but that rarely changes, is held in memory behind a StampedLock with optimistic reads.',
+    outcome: 'Most requests are answered from memory without waiting on a lock or calling Redis.',
+  },
+  {
+    title: 'Virtual Threads, with a Limit',
+    where: 'Techstar, Banking Domain',
+    what: 'Database-bound work moved from platform threads to virtual threads, with a semaphore sized to the connection pool so that cheap threads cannot flood the database.',
+    outcome: 'Better performance under load, with database connections kept under control.',
+  },
+  {
+    title: 'A Dedicated Pool for Heavy Work',
+    where: 'Quantiphi, Healthcare Domain',
+    what: 'CPU-intensive image processing runs on its own fixed thread pool, separate from the rest of the application, and reuses threads instead of creating one per task.',
+    outcome: 'Heavy jobs can no longer exhaust memory and take the whole application down.',
+  },
+];
+
 export const speedups: Speedup[] = [
   {
     title: 'Join-Heavy Search',
@@ -144,7 +170,8 @@ export const roles: Role[] = [
       { id: 'c4', text: 'Made a multi-filter search API about 50% faster by adding the Azure SQL indexes its filters needed.' },
       { id: 'c12', text: 'Built REST microservices with Spring Boot, Spring MVC and Spring Cloud.' },
       { id: 'c14', text: 'Applied design patterns such as Factory, Singleton and Strategy to keep the codebase maintainable and reliable.' },
-      { id: 'c13', text: 'Applied Java concurrency where it mattered: StampedLock with optimistic reads, virtual threads limited by a semaphore for database calls, and CompletableFuture to chain the work.' },
+      { id: 'c13', text: 'Served frequently read, rarely changing reference data from memory behind a StampedLock with optimistic reads, so most requests avoid both lock waits and a Redis call.' },
+      { id: 'c15', text: 'Moved database-bound work from platform threads to virtual threads, capped by a semaphore sized to the connection pool, and chained the steps with CompletableFuture.' },
       { id: 'c6', text: 'Built a push notification service with Spring WebSocket and Redis Pub/Sub.' },
       { id: 'c7', text: 'Set up messaging between services on Azure Service Bus, after proving the outbox pattern in a RabbitMQ proof of concept.' },
       { id: 'c8', text: 'Built and manage API proxies in Apigee to enforce security standards.' },
@@ -161,7 +188,7 @@ export const roles: Role[] = [
     statements: [
       { id: 'q1', text: 'Built several microservices as part of migrating an on-premises monolith to a cloud architecture on Google Kubernetes Engine.' },
       { id: 'q6', text: 'Made a join-heavy search API about 70% faster with a PostgreSQL materialised view, refreshed outside working hours and when the data changes.' },
-      { id: 'q7', text: 'Used fixed thread pools to run CPU-intensive image processing in parallel.' },
+      { id: 'q7', text: 'Isolated CPU-intensive image processing on a dedicated fixed thread pool, which stopped it from exhausting memory for the rest of the application and avoided the cost of creating a thread per task.' },
       { id: 'q2', text: 'Curated and prepared DICOM medical-imaging data in Python for image-analysis applications, adapting images to each application’s requirements.' },
       { id: 'q3', text: 'Built a reporting tool that collects performance data from Kubernetes and produces Excel reports.' },
       { id: 'q5', text: 'Carried out functional and performance testing of the application.' },
@@ -189,8 +216,8 @@ export const skillGroups: SkillGroup[] = [
     note: 'What I work with day to day and can discuss in depth.',
     tone: 'blue',
     skills: [
-      { name: 'Java 17 and 21', evidence: ['c13', 'q7', 'c12'] },
-      { name: 'Multithreading and Concurrency', evidence: ['c13', 'q7'] },
+      { name: 'Java 17 and 21', evidence: ['c13', 'c15', 'q7', 'c12'] },
+      { name: 'Multithreading and Concurrency', evidence: ['c13', 'c15', 'q7'] },
       { name: 'Spring Boot', evidence: ['c12', 'c6', 't1'] },
       { name: 'Microservices', evidence: ['c12', 'q1'] },
       { name: 'Spring Data JPA and Hibernate', evidence: ['t1'] },
@@ -224,7 +251,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Also Worked With',
     note: 'Used on real work, in a supporting capacity.',
-    tone: 'teal',
+    tone: 'slate',
     skills: [
       { name: 'React', evidence: ['c11'] },
       { name: 'RabbitMQ', evidence: ['c7'] },

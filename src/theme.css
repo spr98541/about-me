@@ -2,61 +2,72 @@
   Every colour, font and spacing value on the site comes from this file.
   Change a value here and it changes everywhere. Each theme has one block.
 
-  accent    main blue: links, buttons, diagrams, the first skill group
-  accent-2  orange: figures, speed-up cards, the "learning" skill group
-  accent-3  teal: project fact boxes, the second skill group
-  hero-*    the blue block at the top of the page and the footer
+  accent          main blue, used for fills: buttons, borders, diagrams
+  accent-ink      the same blue in a shade readable as text: links and small labels
+  accent-contrast text colour placed on top of an accent fill
+  accent-2        amber highlight: the main button, badges, markers
+  neutral         slate, used for the second skill group and quiet markers
+  hero-*          the dark block at the top of the page, and the footer
 */
 
 :root {
-  --bg: #f4f7fb;
-  --paper: #ffffff;
-  --surface: #eef4fb;
-  --text: #0f1b2d;
-  --muted: #4d5b6e;
-  --line: #c9d6e6;
-  --grid: rgba(10, 95, 208, 0.07);
+  --bg: #eef3f7;
+  --paper: #f8fafc;
+  --surface: #e9f0f5;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #c5d1dc;
+  --grid: rgba(0, 148, 198, 0.09);
 
-  --accent: #0a5fd0;
-  --accent-contrast: #ffffff;
-  --highlight: #dcebfd;
-  --accent-2: #b93c0a;
-  --accent-2-soft: #ffedd5;
-  --accent-3: #0f766e;
-  --accent-3-soft: #d5f2ee;
+  --accent: #0094c6;
+  --accent-ink: #006a8e;
+  --accent-contrast: #040f16;
+  --highlight: #d3eef8;
 
-  --hero-bg: #0b3d91;
+  --accent-2: #ffb703;
+  --accent-2-ink: #855000;
+  --accent-2-contrast: #0f172a;
+  --accent-2-soft: #fff3cc;
+
+  --neutral: #475569;
+  --neutral-contrast: #ffffff;
+  --neutral-soft: #e2e8f0;
+
+  --hero-bg: #040f16;
   --hero-text: #ffffff;
-  --hero-muted: #c6daf7;
-  --hero-line: rgba(255, 255, 255, 0.22);
-  --hero-grid: rgba(255, 255, 255, 0.07);
-  --hero-cta: #ffb020;
-  --hero-cta-text: #1a1200;
+  --hero-muted: #9fd6ea;
+  --hero-line: rgba(159, 214, 234, 0.25);
+  --hero-grid: rgba(0, 148, 198, 0.16);
+  --hero-cta: #ffb703;
+  --hero-cta-text: #0f172a;
 
   --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --page-width: 1040px;
+  /* Space between the content and the edge of the screen. */
+  --page-pad: clamp(1rem, 2.5vw, 2.5rem);
   --gap: 1.75rem;
   --grid-size: 32px;
 }
 
 [data-theme='dark'] {
-  --bg: #0a1322;
-  --paper: #0f1b2e;
-  --surface: #14233a;
-  --text: #e8eef7;
-  --muted: #9fb0c7;
-  --line: #26374f;
-  --grid: rgba(90, 169, 255, 0.06);
+  --bg: #040f16;
+  --paper: #0a1922;
+  --surface: #0f2330;
+  --text: #e6eef3;
+  --muted: #9db2c0;
+  --line: #1e3644;
+  --grid: rgba(0, 148, 198, 0.08);
 
-  --accent: #5aa9ff;
-  --accent-contrast: #06121f;
-  --highlight: #163559;
-  --accent-2: #ffa657;
-  --accent-2-soft: #3a2412;
-  --accent-3: #4fd1c5;
-  --accent-3-soft: #0f2f2d;
+  --accent-ink: #4cc3ee;
+  --highlight: #0b3345;
 
-  --hero-bg: #123c82;
+  --accent-2-ink: #ffb703;
+  --accent-2-soft: #2b2206;
+
+  --neutral: #94a3b8;
+  --neutral-contrast: #040f16;
+  --neutral-soft: #16252f;
+
+  --hero-bg: #072434;
 }

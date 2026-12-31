@@ -68,6 +68,7 @@ export function App() {
       <main id="main" className="page">
         <section id="top" className="sheet hero" aria-labelledby="intro-title">
           <div className="sheet-body">
+            {profile.status && <p className="status">{profile.status}</p>}
             <p className="label">Sheet 01 of 0{TOTAL_SHEETS} · {profile.title}</p>
             <h1 id="intro-title">{profile.name}</h1>
             <p className="hero-lead">{profile.lead}</p>

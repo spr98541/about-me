@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { projects, speedupNote, speedups, type Project } from '../content';
+import { practices, projects, speedupNote, speedups, type Project } from '../content';
 import { useInView } from '../hooks';
 import { percentFaster } from '../lib/evidence';
 import { FlowDiagram } from './FlowDiagram';
@@ -21,6 +21,26 @@ function ProjectCard({ project }: { project: Project }) {
         ))}
       </dl>
       <FlowDiagram steps={project.steps} active={active} onActive={setActive} />
+    </article>
+  );
+}
+
+function Practices() {
+  return (
+    <article className="practices">
+      <p className="label">Concurrency</p>
+      <h3>Threading Choices That Kept Systems Fast and Stable</h3>
+      <div className="practice-list">
+        {practices.map((item) => (
+          <div key={item.title} className="practice">
+            <p className="label">{item.where}</p>
+            <h4>{item.title}</h4>
+            {item.figure && <p className="practice-figure">{item.figure}</p>}
+            <p>{item.what}</p>
+            <p className="practice-outcome">{item.outcome}</p>
+          </div>
+        ))}
+      </div>
     </article>
   );
 }
@@ -65,6 +85,7 @@ export function Work() {
       {projects.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}
+      <Practices />
       <Speedups />
     </>
   );
