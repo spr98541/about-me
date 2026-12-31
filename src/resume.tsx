@@ -17,7 +17,8 @@ function ResumePage() {
 
       <h1>{profile.name}</h1>
       <p className="resume-contact">
-        {profile.title}
+        {profile.headline}
+        {profile.noticePeriod && ` · Notice Period: ${profile.noticePeriod}`}
         {contact.email && (
           <>
             {' · '}

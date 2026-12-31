@@ -38,6 +38,9 @@ export function App() {
   const { theme, toggle } = useTheme();
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const evidenceIds = new Set(selectedSkill?.evidence ?? []);
+  const facts = profile.noticePeriod
+    ? [...profile.facts, { label: 'Notice Period', value: profile.noticePeriod }]
+    : profile.facts;
 
   return (
     <>
@@ -69,7 +72,7 @@ export function App() {
         <section id="top" className="sheet hero" aria-labelledby="intro-title">
           <div className="sheet-body">
             {profile.status && <p className="status">{profile.status}</p>}
-            <p className="label">Sheet 01 of 0{TOTAL_SHEETS} · {profile.title}</p>
+            <p className="label">Sheet 01 of 0{TOTAL_SHEETS} · {profile.headline}</p>
             <h1 id="intro-title">{profile.name}</h1>
             <p className="hero-lead">{profile.lead}</p>
             <div className="actions">
@@ -83,7 +86,7 @@ export function App() {
               )}
             </div>
             <dl className="facts">
-              {profile.facts.map((fact) => (
+              {facts.map((fact) => (
                 <div key={fact.label}>
                   <dt className="label">{fact.label}</dt>
                   <dd>{fact.value}</dd>
@@ -157,7 +160,7 @@ export function App() {
 
       <footer className="site-footer">
         <p>
-          {profile.name} · {profile.title}
+          {profile.name} · {profile.headline}
         </p>
       </footer>
     </>

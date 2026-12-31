@@ -14,6 +14,8 @@ All text lives in [`src/content.ts`](./src/content.ts): profile, contact details
   - Note that the values appear on the published site for visitors; the settings only keep them out of the source code.
 - **Skills:** each skill's `evidence` lists the ids of the experience statements that back it. A skill with no evidence is shown as plain text. Each group's `tone` (`blue`, `slate` or `amber`) sets its colour.
 - **Status badge:** `profile.status` is the badge at the top of the page ("Open to Work"). Set it to `''` to hide it.
+- **Notice period:** set `profile.noticePeriod` to, for example, `'30 Days'` and it appears with the other facts at the top and on the résumé page. Leave it as `''` to hide it.
+- **Headline:** `profile.headline` is the role you want to be found for ("Senior Java Developer"). To change the browser tab title as well, edit the `<title>` in `index.html`.
 - **Concurrency cards:** each entry in `practices` can take an optional `figure`, such as `'About 40% Faster'`, once you have a measured result.
 - **Photo:** save a square image as `public/photo.jpg`. If the file is missing, no photo is shown.
 - **Colours and fonts:** change the variables in [`src/theme.css`](./src/theme.css). The light and dark themes each have one block, and the comment at the top says what each colour is used for.
