@@ -42,7 +42,7 @@ export function App() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        Skip to Content
       </a>
       <header className="site-header">
         <div className="site-header-inner">
@@ -55,27 +55,29 @@ export function App() {
                 {section.label}
               </a>
             ))}
-            <a href={resumeUrl}>Résumé</a>
+            <a className="nav-cta" href={resumeUrl}>
+              Résumé
+            </a>
           </nav>
           <button type="button" className="theme-toggle" onClick={toggle}>
-            {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+            {theme === 'dark' ? 'Light Theme' : 'Dark Theme'}
           </button>
         </div>
       </header>
 
       <main id="main" className="page">
-        <section id="top" className="sheet intro" aria-labelledby="intro-title">
+        <section id="top" className="sheet hero" aria-labelledby="intro-title">
           <div className="sheet-body">
-            <p className="label">{profile.title}</p>
+            <p className="label">Sheet 01 of 0{TOTAL_SHEETS} · {profile.title}</p>
             <h1 id="intro-title">{profile.name}</h1>
-            <p className="intro-lead">{profile.lead}</p>
+            <p className="hero-lead">{profile.lead}</p>
             <div className="actions">
               <a className="button button-primary" href={resumeUrl}>
-                View and download résumé
+                View and Download Résumé
               </a>
               {contact.email && (
                 <a className="button button-secondary" href={`mailto:${contact.email}`}>
-                  Email me
+                  Email Me
                 </a>
               )}
             </div>
@@ -90,19 +92,19 @@ export function App() {
           </div>
         </section>
 
-        <Sheet id="work" number={2} total={TOTAL_SHEETS} title="Selected work" note="Systems and results">
+        <Sheet id="work" number={2} total={TOTAL_SHEETS} title="Selected Work" note="Systems and Results">
           <Work />
         </Sheet>
 
-        <Sheet id="experience" number={3} total={TOTAL_SHEETS} title="Experience" note="2019 to present">
+        <Sheet id="experience" number={3} total={TOTAL_SHEETS} title="Experience" note="2019 to Present">
           {roles.map((role) => (
             <article key={role.company} className="role">
               <div className="role-head">
                 <h3>{role.company}</h3>
-                <span className="label">{role.period}</span>
+                <span className="pill">{role.period}</span>
               </div>
               <p className="role-meta">
-                {[role.title, role.location, `${role.domain} domain`].filter(Boolean).join(' · ')}
+                {[role.title, role.location, `${role.domain} Domain`].filter(Boolean).join(' · ')}
               </p>
               <ul className="statements">
                 {role.statements.map((statement) => (
@@ -119,11 +121,11 @@ export function App() {
           ))}
         </Sheet>
 
-        <Sheet id="skills" number={4} total={TOTAL_SHEETS} title="Skills" note="Linked to evidence">
+        <Sheet id="skills" number={4} total={TOTAL_SHEETS} title="Skills" note="Linked to Evidence">
           <Skills selected={selectedSkill} onSelect={setSelectedSkill} />
         </Sheet>
 
-        <Sheet id="about" number={5} total={TOTAL_SHEETS} title="About" note="How I work">
+        <Sheet id="about" number={5} total={TOTAL_SHEETS} title="About" note="How I Work">
           <div className="about">
             <div className="about-text">
               {profile.about.map((paragraph) => (
@@ -147,16 +149,16 @@ export function App() {
           </div>
         </Sheet>
 
-        <Sheet id="contact" number={7} total={TOTAL_SHEETS} title="Contact" note="Get in touch">
+        <Sheet id="contact" number={7} total={TOTAL_SHEETS} title="Contact" note="Get in Touch">
           <Contact />
         </Sheet>
-
-        <footer className="site-footer">
-          <p>
-            {profile.name} · {profile.title}
-          </p>
-        </footer>
       </main>
+
+      <footer className="site-footer">
+        <p>
+          {profile.name} · {profile.title}
+        </p>
+      </footer>
     </>
   );
 }

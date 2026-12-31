@@ -31,12 +31,12 @@ function Speedups() {
   return (
     <article className="speedups">
       <p className="label">Performance</p>
-      <h3>Two slow searches, made faster</h3>
+      <h3>Two Slow Searches, Made Faster</h3>
       <div ref={ref} className={inView ? 'speedup-list is-visible' : 'speedup-list'}>
         {speedups.map((item) => (
-          <div key={item.title}>
+          <div key={item.title} className="speedup">
             <p className="label">{item.where}</p>
-            <p className="speedup-figure">About {percentFaster(item.beforeSeconds, item.afterSeconds)}% faster</p>
+            <p className="speedup-figure">About {percentFaster(item.beforeSeconds, item.afterSeconds)}% Faster</p>
             <p>
               <strong>{item.title}.</strong> {item.how}
             </p>
@@ -51,9 +51,6 @@ function Speedups() {
                 style={{ width: `${(item.afterSeconds / item.beforeSeconds) * 100}%` }}
               />
             </div>
-            <p className="speedup-how">
-              From about {item.beforeSeconds} seconds to about {item.afterSeconds}.
-            </p>
           </div>
         ))}
       </div>

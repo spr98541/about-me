@@ -11,9 +11,9 @@ export function Skills({ selected, onSelect }: Props) {
 
   return (
     <>
-      <p>Select a skill with a blue marker to see where I used it.</p>
+      <p>Select a skill with a coloured dot to see where I used it.</p>
       {skillGroups.map((group) => (
-        <div key={group.title} className="skill-group">
+        <div key={group.title} className="skill-group" data-tone={group.tone}>
           <h3>{group.title}</h3>
           <p className="skill-note">{group.note}</p>
           <ul className="skill-list">
@@ -49,7 +49,7 @@ export function Skills({ selected, onSelect }: Props) {
             </ul>
           </>
         ) : (
-          <p className="label">No skill selected</p>
+          <p className="label">No Skill Selected</p>
         )}
       </div>
     </>

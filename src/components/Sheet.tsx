@@ -16,7 +16,7 @@ export function Sheet({ id, number, total, title, note, children }: Props) {
   return (
     <section id={id} className="sheet" aria-labelledby={headingId}>
       <div className="sheet-head">
-        <span className="label">
+        <span className="label sheet-no">
           Sheet {pad(number)} of {pad(total)}
         </span>
         <h2 id={headingId}>{title}</h2>

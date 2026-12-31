@@ -1,18 +1,37 @@
 /*
   Every colour, font and spacing value on the site comes from this file.
-  Change a value here and it changes everywhere, in both themes.
+  Change a value here and it changes everywhere. Each theme has one block.
+
+  accent    main blue: links, buttons, diagrams, the first skill group
+  accent-2  orange: figures, speed-up cards, the "learning" skill group
+  accent-3  teal: project fact boxes, the second skill group
+  hero-*    the blue block at the top of the page and the footer
 */
 
 :root {
-  --bg: #ffffff;
-  --surface: #f5f7f9;
-  --text: #111418;
-  --muted: #59616b;
-  --line: #d6dbe2;
-  --grid: rgba(17, 20, 24, 0.045);
-  --accent: #0a66d8;
+  --bg: #f4f7fb;
+  --paper: #ffffff;
+  --surface: #eef4fb;
+  --text: #0f1b2d;
+  --muted: #4d5b6e;
+  --line: #c9d6e6;
+  --grid: rgba(10, 95, 208, 0.07);
+
+  --accent: #0a5fd0;
   --accent-contrast: #ffffff;
-  --highlight: #e7f0fc;
+  --highlight: #dcebfd;
+  --accent-2: #b93c0a;
+  --accent-2-soft: #ffedd5;
+  --accent-3: #0f766e;
+  --accent-3-soft: #d5f2ee;
+
+  --hero-bg: #0b3d91;
+  --hero-text: #ffffff;
+  --hero-muted: #c6daf7;
+  --hero-line: rgba(255, 255, 255, 0.22);
+  --hero-grid: rgba(255, 255, 255, 0.07);
+  --hero-cta: #ffb020;
+  --hero-cta-text: #1a1200;
 
   --font-heading: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -23,13 +42,21 @@
 }
 
 [data-theme='dark'] {
-  --bg: #0d0f12;
-  --surface: #15181c;
-  --text: #edeff2;
-  --muted: #9ba3ad;
-  --line: #2a2f36;
-  --grid: rgba(237, 239, 242, 0.04);
-  --accent: #4da3ff;
-  --accent-contrast: #0d0f12;
-  --highlight: #12263d;
+  --bg: #0a1322;
+  --paper: #0f1b2e;
+  --surface: #14233a;
+  --text: #e8eef7;
+  --muted: #9fb0c7;
+  --line: #26374f;
+  --grid: rgba(90, 169, 255, 0.06);
+
+  --accent: #5aa9ff;
+  --accent-contrast: #06121f;
+  --highlight: #163559;
+  --accent-2: #ffa657;
+  --accent-2-soft: #3a2412;
+  --accent-3: #4fd1c5;
+  --accent-3-soft: #0f2f2d;
+
+  --hero-bg: #123c82;
 }

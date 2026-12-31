@@ -13,7 +13,7 @@ function ContactForm({ email }: { email: string }) {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
-      <label htmlFor="contact-name">Your name</label>
+      <label htmlFor="contact-name">Your Name</label>
       <input
         id="contact-name"
         name="name"
@@ -30,7 +30,7 @@ function ContactForm({ email }: { email: string }) {
         onChange={(event) => setMessage(event.target.value)}
       />
       <button type="submit" className="button button-primary">
-        Open in my email app
+        Open in My Email App
       </button>
       <p className="form-hint">
         This opens your own email app with the message filled in. Nothing is sent or stored by this site.

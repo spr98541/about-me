@@ -13,7 +13,8 @@ export type Role = {
 
 export type Skill = { name: string; evidence: string[] };
 
-export type SkillGroup = { title: string; note: string; skills: Skill[] };
+// "tone" picks the colour of the group's skills: see the tone rules in styles.css.
+export type SkillGroup = { title: string; note: string; tone: 'blue' | 'teal' | 'amber'; skills: Skill[] };
 
 export type FlowStep = { id: string; label: string; detail: string };
 
@@ -39,10 +40,10 @@ export const profile = {
   title: 'Senior Software Engineer',
   lead: 'I design and build Java and Spring Boot backends that hold up in production. Most recently that has meant AI assistants that answer questions from documents and from live systems.',
   facts: [
-    { label: 'Experience', value: '7+ years' },
-    { label: 'Domains', value: 'Banking, healthcare, retail' },
-    { label: 'Based in', value: 'India' },
-    { label: 'Open to', value: 'Senior backend roles: on-site, remote or with relocation' },
+    { label: 'Experience', value: '7+ Years' },
+    { label: 'Domains', value: 'Banking, Healthcare, Retail' },
+    { label: 'Based In', value: 'India' },
+    { label: 'Open To', value: 'Senior Backend Roles: On-Site, Remote or with Relocation' },
   ],
   about: [
     'I am a backend engineer who likes taking a problem from a blank page to production. I have built services from scratch, moved older systems to the cloud, and made slow things measurably faster.',
@@ -70,14 +71,14 @@ export const site = {
 export const projects: Project[] = [
   {
     id: 'documents',
-    title: 'Answers from policy documents',
-    where: 'Techstar Software Development, banking domain',
+    title: 'Answers from Policy Documents',
+    where: 'Techstar Software Development, Banking Domain',
     summary:
       'A question-answering system over internal policy documents. I designed and built it largely on my own, from reading the documents in to returning an answer.',
     facts: [
-      { label: 'My part', value: 'Design and build, end to end' },
-      { label: 'Status', value: 'In production' },
-      { label: 'Built with', value: 'Spring AI, Azure OpenAI, vector search' },
+      { label: 'My Part', value: 'Design and Build, End to End' },
+      { label: 'Status', value: 'In Production' },
+      { label: 'Built With', value: 'Spring AI, Azure OpenAI, Vector Search' },
     ],
     steps: [
       { id: 'docs', label: 'Documents', detail: 'PDF and Word files are taken in.' },
@@ -90,20 +91,20 @@ export const projects: Project[] = [
   },
   {
     id: 'assistant',
-    title: 'Plain-language questions over a live system',
-    where: 'Techstar Software Development, banking domain',
+    title: 'Plain-Language Questions over a Live System',
+    where: 'Techstar Software Development, Banking Domain',
     summary:
       'An assistant that lets people ask about an internal business system in plain language. I built the MCP server that exposes backend operations as tools, and the tool-calling flow around it.',
     facts: [
-      { label: 'My part', value: 'Design and build, end to end' },
-      { label: 'Status', value: 'In production' },
-      { label: 'Built with', value: 'Spring AI, MCP, Azure OpenAI' },
+      { label: 'My Part', value: 'Design and Build, End to End' },
+      { label: 'Status', value: 'In Production' },
+      { label: 'Built With', value: 'Spring AI, MCP, Azure OpenAI' },
     ],
     steps: [
       { id: 'ask', label: 'Question', detail: 'A user asks in everyday language.' },
       { id: 'model', label: 'Model', detail: 'Azure OpenAI, through Spring AI, works out what is being asked.' },
-      { id: 'mcp', label: 'MCP server', detail: 'Backend operations are exposed to the model as tools.' },
-      { id: 'tools', label: 'Tool calls', detail: 'The model calls the tools it needs.' },
+      { id: 'mcp', label: 'MCP Server', detail: 'Backend operations are exposed to the model as tools.' },
+      { id: 'tools', label: 'Tool Calls', detail: 'The model calls the tools it needs.' },
       { id: 'system', label: 'System', detail: 'An internal business system returns the data.' },
       { id: 'reply', label: 'Answer', detail: 'The result is rewritten in plain language.' },
     ],
@@ -112,14 +113,14 @@ export const projects: Project[] = [
 
 export const speedups: Speedup[] = [
   {
-    title: 'Join-heavy search',
+    title: 'Join-Heavy Search',
     where: 'Quantiphi, PostgreSQL',
     how: 'A materialised view over rarely changing data, refreshed outside working hours and when the data changes.',
     beforeSeconds: 10,
     afterSeconds: 3,
   },
   {
-    title: 'Multi-filter search',
+    title: 'Multi-Filter Search',
     where: 'Techstar, Azure SQL',
     how: 'Indexes matched to the filters the search actually uses.',
     beforeSeconds: 10,
@@ -133,7 +134,7 @@ export const roles: Role[] = [
   {
     company: 'Techstar Software Development',
     location: 'Chennai',
-    period: 'Nov 2024 to present',
+    period: 'Nov 2024 to Present',
     domain: 'Banking',
     title: 'Senior Software Engineer',
     statements: [
@@ -142,6 +143,7 @@ export const roles: Role[] = [
       { id: 'c3', text: 'Added conversation memory, answer-quality checks and safeguards for sensitive data to these systems.' },
       { id: 'c4', text: 'Made a multi-filter search API about 50% faster by adding the Azure SQL indexes its filters needed.' },
       { id: 'c12', text: 'Built REST microservices with Spring Boot, Spring MVC and Spring Cloud.' },
+      { id: 'c14', text: 'Applied design patterns such as Factory, Singleton and Strategy to keep the codebase maintainable and reliable.' },
       { id: 'c13', text: 'Applied Java concurrency where it mattered: StampedLock with optimistic reads, virtual threads limited by a semaphore for database calls, and CompletableFuture to chain the work.' },
       { id: 'c6', text: 'Built a push notification service with Spring WebSocket and Redis Pub/Sub.' },
       { id: 'c7', text: 'Set up messaging between services on Azure Service Bus, after proving the outbox pattern in a RabbitMQ proof of concept.' },
@@ -155,7 +157,7 @@ export const roles: Role[] = [
     company: 'Quantiphi Analytics Solutions',
     location: 'Bangalore',
     period: 'Oct 2021 to Nov 2024',
-    domain: 'Healthcare and life sciences',
+    domain: 'Healthcare and Life Sciences',
     statements: [
       { id: 'q1', text: 'Built several microservices as part of migrating an on-premises monolith to a cloud architecture on Google Kubernetes Engine.' },
       { id: 'q6', text: 'Made a join-heavy search API about 70% faster with a PostgreSQL materialised view, refreshed outside working hours and when the data changes.' },
@@ -170,9 +172,10 @@ export const roles: Role[] = [
     company: 'Tata Consultancy Services',
     location: 'Chennai',
     period: 'Oct 2019 to Oct 2021',
-    domain: 'E-commerce and retail',
+    domain: 'E-Commerce and Retail',
     statements: [
       { id: 't1', text: 'Built server-side features with Spring Boot, Spring Data JPA and Spring Security.' },
+      { id: 't3', text: 'Carried out functional testing, and API testing with Postman.' },
       { id: 't2', text: 'Added application logging and fixed defects found through testing.' },
     ],
   },
@@ -184,50 +187,58 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Core',
     note: 'What I work with day to day and can discuss in depth.',
+    tone: 'blue',
     skills: [
       { name: 'Java 17 and 21', evidence: ['c13', 'q7', 'c12'] },
-      { name: 'Multithreading and concurrency', evidence: ['c13', 'q7'] },
+      { name: 'Multithreading and Concurrency', evidence: ['c13', 'q7'] },
       { name: 'Spring Boot', evidence: ['c12', 'c6', 't1'] },
       { name: 'Microservices', evidence: ['c12', 'q1'] },
+      { name: 'Spring Data JPA and Hibernate', evidence: ['t1'] },
+      { name: 'Spring Security', evidence: ['t1'] },
+      { name: 'Design Patterns', evidence: ['c14'] },
       { name: 'Spring AI', evidence: ['c1', 'c2'] },
-      { name: 'RAG and vector search', evidence: ['c1', 'c3'] },
-      { name: 'MCP and tool calling', evidence: ['c2'] },
-      { name: 'SQL tuning', evidence: ['c4', 'q6'] },
+      { name: 'RAG and Vector Search', evidence: ['c1', 'c3'] },
+      { name: 'MCP and Tool Calling', evidence: ['c2'] },
+      { name: 'SQL Tuning', evidence: ['c4', 'q6'] },
+      { name: 'PostgreSQL', evidence: ['q6'] },
       { name: 'Redis', evidence: ['c6'] },
       { name: 'Azure', evidence: ['c1', 'c4', 'c7'] },
       { name: 'Google Cloud', evidence: ['q1', 'q3'] },
       { name: 'Messaging', evidence: ['c7', 'c6'] },
       { name: 'Apigee', evidence: ['c8'] },
-      { name: 'Hibernate and JPA', evidence: ['t1'] },
-      { name: 'Spring Security', evidence: ['t1'] },
       { name: 'Docker and GKE', evidence: ['q1', 'q3'] },
-      { name: 'Performance testing', evidence: ['q5'] },
+      { name: 'Software Testing', evidence: ['q5', 'q4', 't3'] },
+      { name: 'API Testing with Postman', evidence: ['t3'] },
+      { name: 'Performance Testing', evidence: ['q5'] },
       { name: 'Python', evidence: ['q2'] },
-      { name: 'Mentoring and code review', evidence: ['c9'] },
+      { name: 'Mentoring and Code Review', evidence: ['c9'] },
+      { name: 'Maven', evidence: [] },
       { name: 'Kafka', evidence: [] },
       { name: 'OAuth2 and JWT', evidence: [] },
-      { name: 'JUnit, Mockito and integration tests', evidence: [] },
-      { name: 'System design', evidence: [] },
-      { name: 'Monitoring and logs', evidence: [] },
+      { name: 'JUnit, Mockito and Integration Tests', evidence: [] },
+      { name: 'System Design', evidence: [] },
+      { name: 'Monitoring and Logs', evidence: [] },
       { name: 'Agile and Scrum', evidence: [] },
     ],
   },
   {
-    title: 'Also worked with',
+    title: 'Also Worked With',
     note: 'Used on real work, in a supporting capacity.',
+    tone: 'teal',
     skills: [
       { name: 'React', evidence: ['c11'] },
       { name: 'RabbitMQ', evidence: ['c7'] },
       { name: 'TypeScript and JavaScript', evidence: [] },
       { name: 'MongoDB', evidence: [] },
-      { name: 'Kubernetes deployments', evidence: [] },
-      { name: 'CI/CD pipelines', evidence: [] },
+      { name: 'Kubernetes Deployments', evidence: [] },
+      { name: 'CI/CD Pipelines', evidence: [] },
     ],
   },
   {
-    title: 'Currently deepening',
+    title: 'Currently Deepening',
     note: 'Where I am investing my learning time.',
-    skills: [{ name: 'AI engineering', evidence: [] }],
+    tone: 'amber',
+    skills: [{ name: 'AI Engineering', evidence: [] }],
   },
 ];
 

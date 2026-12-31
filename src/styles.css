@@ -57,6 +57,7 @@ a {
 
 .label {
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -82,7 +83,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--bg);
+  background: var(--paper);
+  border-top: 4px solid var(--accent);
   border-bottom: 1px solid var(--line);
 }
 
@@ -97,16 +99,29 @@ a {
 }
 
 .site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--text);
   text-decoration: none;
   margin-right: auto;
 }
 
+.site-name::before {
+  content: '';
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--accent);
+  box-shadow: 0.3rem 0.3rem 0 var(--hero-cta);
+  margin-right: 0.3rem;
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.25rem 1rem;
 }
 
@@ -114,19 +129,34 @@ a {
   color: var(--text);
   text-decoration: none;
   font-size: 0.92rem;
+  font-weight: 500;
   padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
 }
 
 .site-nav a:hover {
   color: var(--accent);
-  text-decoration: underline;
+  border-bottom-color: var(--accent);
+}
+
+.site-nav a.nav-cta {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.3rem 0.8rem;
+}
+
+.site-nav a.nav-cta:hover {
+  color: var(--accent-contrast);
+  box-shadow: 0 0 0 3px var(--highlight);
 }
 
 .theme-toggle {
   font: inherit;
   font-size: 0.85rem;
   color: var(--text);
-  background: transparent;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 0.35rem 0.7rem;
@@ -146,7 +176,7 @@ a {
   font-weight: 600;
   font-size: 0.98rem;
   padding: 0.65rem 1.15rem;
-  border: 1px solid var(--accent);
+  border: 2px solid var(--accent);
   border-radius: 4px;
   text-decoration: none;
   cursor: pointer;
@@ -171,13 +201,16 @@ a {
 .sheet {
   margin-top: 2.5rem;
   border: 1px solid var(--line);
-  background: var(--bg);
+  border-top: 4px solid var(--accent);
+  background: var(--paper);
+  box-shadow: 0 10px 30px -22px rgba(11, 61, 145, 0.55);
 }
 
 .sheet-head {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: stretch;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
@@ -195,20 +228,71 @@ a {
   font-size: 1.6rem;
 }
 
+.sheet-head .sheet-no {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.sheet-head .sheet-note {
+  color: var(--accent-2);
+}
+
 .sheet-body {
   padding: var(--gap) 1.25rem;
 }
 
 /* Introduction */
 
-.intro h1 {
-  font-size: clamp(2.5rem, 7vw, 4.25rem);
-  margin: 0.4rem 0 1rem;
+.hero {
+  background-color: var(--hero-bg);
+  background-image: linear-gradient(var(--hero-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  border-color: var(--hero-bg);
+  border-top-color: var(--hero-cta);
+  color: var(--hero-text);
 }
 
-.intro-lead {
+.hero .label {
+  color: var(--hero-muted);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  margin: 0.4rem 0 1.1rem;
+}
+
+.hero h1::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 4px;
+  margin-top: 1rem;
+  background: var(--hero-cta);
+}
+
+.hero-lead {
   font-size: 1.25rem;
   max-width: 40rem;
+}
+
+.hero :focus-visible {
+  outline-color: var(--hero-text);
+}
+
+.hero .button-primary {
+  background: var(--hero-cta);
+  border-color: var(--hero-cta);
+  color: var(--hero-cta-text);
+}
+
+.hero .button-secondary {
+  border-color: var(--hero-text);
+  color: var(--hero-text);
+}
+
+.hero .button:hover {
+  box-shadow: 0 0 0 3px var(--hero-line);
 }
 
 .actions {
@@ -222,7 +306,8 @@ a {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin: var(--gap) -1.25rem calc(-1 * var(--gap));
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--hero-line);
+  background: rgba(0, 0, 0, 0.18);
 }
 
 .facts > div {
@@ -230,7 +315,7 @@ a {
 }
 
 .facts > div + div {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--hero-line);
 }
 
 .facts dt {
@@ -251,9 +336,14 @@ a {
   border-top: 1px solid var(--line);
 }
 
+.project > .label,
+.speedups > .label {
+  color: var(--accent);
+}
+
 .project h3,
 .speedups h3 {
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   margin: 0.3rem 0 0.75rem;
 }
 
@@ -264,13 +354,20 @@ a {
 .project-facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  margin: 0 0 1.25rem;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.project-facts > div {
+  padding: 0.5rem 0.9rem;
+  background: var(--accent-3-soft);
+  border-left: 3px solid var(--accent-3);
 }
 
 .project-facts dd {
   margin: 0;
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .flow {
@@ -285,7 +382,7 @@ a {
 }
 
 .flow rect {
-  fill: var(--bg);
+  fill: var(--highlight);
   stroke: var(--accent);
   stroke-width: 1.5;
 }
@@ -296,19 +393,24 @@ a {
 }
 
 .flow circle {
-  fill: var(--accent);
+  fill: var(--accent-2);
 }
 
 .flow text {
   fill: var(--text);
   font-family: var(--font-body);
   font-size: 13px;
+  font-weight: 600;
 }
 
 .flow rect,
 .flow line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+}
+
+.flow rect {
+  fill-opacity: 0;
 }
 
 .flow text,
@@ -319,7 +421,9 @@ a {
 .is-visible .flow rect,
 .is-visible .flow line {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.7s ease calc(var(--i) * 0.16s);
+  fill-opacity: 1;
+  transition: stroke-dashoffset 0.7s ease calc(var(--i) * 0.16s),
+    fill-opacity 0.4s ease calc(var(--i) * 0.16s + 0.4s);
 }
 
 .is-visible .flow text,
@@ -329,8 +433,11 @@ a {
 }
 
 .flow-step.is-active rect {
-  fill: var(--highlight);
-  stroke-width: 2.5;
+  fill: var(--accent);
+}
+
+.flow-step.is-active text {
+  fill: var(--accent-contrast);
 }
 
 .flow-legend {
@@ -356,9 +463,10 @@ a {
 .flow-legend li::before {
   content: counter(step, decimal-leading-zero);
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .flow-legend li.is-active {
@@ -375,10 +483,17 @@ a {
   gap: var(--gap);
 }
 
+.speedup {
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--accent-2-soft);
+  border-left: 4px solid var(--accent-2);
+}
+
 .speedup-figure {
   font-family: var(--font-heading);
   font-size: 2.4rem;
   line-height: 1.1;
+  color: var(--accent-2);
   margin: 0.2rem 0 0.6rem;
 }
 
@@ -388,17 +503,18 @@ a {
   align-items: center;
   gap: 0.6rem;
   font-size: 0.85rem;
-  margin: 0.3rem 0;
+  font-weight: 600;
+  margin: 0.35rem 0;
 }
 
 .bar {
-  height: 0.7rem;
-  border: 1px solid var(--accent);
+  height: 0.8rem;
+  background: var(--muted);
   transform-origin: left;
 }
 
 .bar-after {
-  background: var(--accent);
+  background: var(--accent-2);
 }
 
 .is-visible .bar {
@@ -411,11 +527,6 @@ a {
   }
 }
 
-.speedup-how {
-  font-size: 0.95rem;
-  margin: 0.75rem 0 0;
-}
-
 .footnote {
   font-size: 0.85rem;
   color: var(--muted);
@@ -424,27 +535,52 @@ a {
 
 /* Experience */
 
+.role {
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--accent);
+}
+
+.role:nth-of-type(2) {
+  border-left-color: var(--accent-3);
+}
+
+.role:nth-of-type(3) {
+  border-left-color: var(--accent-2);
+}
+
 .role + .role {
-  margin-top: var(--gap);
-  padding-top: var(--gap);
-  border-top: 1px solid var(--line);
+  margin-top: 2.25rem;
 }
 
 .role-head {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.25rem 1.5rem;
-  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  align-items: center;
 }
 
 .role-head h3 {
-  font-size: 1.45rem;
+  font-size: 1.55rem;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .role-meta {
   color: var(--muted);
   font-size: 0.95rem;
-  margin: 0.2rem 0 0;
+  font-weight: 500;
+  margin: 0.3rem 0 0;
 }
 
 .statements {
@@ -462,11 +598,11 @@ a {
 .statements li::before {
   content: '';
   position: absolute;
-  left: 0.35rem;
-  top: 1.05em;
-  width: 0.6rem;
-  height: 1px;
-  background: var(--muted);
+  left: 0.3rem;
+  top: 0.95em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--accent);
 }
 
 .statements li.is-evidence {
@@ -476,18 +612,43 @@ a {
 
 /* Skills */
 
+.skill-group {
+  --tone: var(--accent);
+  --tone-soft: var(--highlight);
+}
+
+.skill-group[data-tone='teal'] {
+  --tone: var(--accent-3);
+  --tone-soft: var(--accent-3-soft);
+}
+
+.skill-group[data-tone='amber'] {
+  --tone: var(--accent-2);
+  --tone-soft: var(--accent-2-soft);
+}
+
 .skill-group + .skill-group {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 .skill-group h3 {
-  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.3rem;
+}
+
+.skill-group h3::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--tone);
 }
 
 .skill-note {
   color: var(--muted);
   font-size: 0.92rem;
-  margin: 0.15rem 0 0.7rem;
+  margin: 0.2rem 0 0.75rem;
 }
 
 .skill-list {
@@ -505,43 +666,49 @@ a {
   gap: 0.45rem;
   font: inherit;
   font-size: 0.92rem;
+  font-weight: 500;
   color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 0.35rem 0.65rem;
+  background: var(--tone-soft);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
 }
 
 button.skill {
   cursor: pointer;
+  border-color: var(--tone);
 }
 
 button.skill::before {
   content: '';
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
-  border: 1.5px solid var(--accent);
+  background: var(--tone);
 }
 
-button.skill:hover,
-button.skill[aria-pressed='true'] {
-  border-color: var(--accent);
+button.skill:hover {
+  box-shadow: 0 0 0 3px var(--tone-soft);
 }
 
 button.skill[aria-pressed='true'] {
-  background: var(--highlight);
+  background: var(--tone);
+  color: var(--accent-contrast);
 }
 
 button.skill[aria-pressed='true']::before {
-  background: var(--accent);
+  background: var(--accent-contrast);
 }
 
 .evidence {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--line);
   background: var(--surface);
+  border-left: 4px solid var(--accent);
+}
+
+.evidence .label {
+  margin: 0;
 }
 
 .evidence ul {
@@ -567,17 +734,30 @@ button.skill[aria-pressed='true']::before {
   max-width: 42rem;
 }
 
+.about-text p:first-child {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  padding-left: 1rem;
+  border-left: 4px solid var(--hero-cta);
+}
+
 .photo {
   width: 9rem;
   height: 9rem;
   object-fit: cover;
-  border: 1px solid var(--line);
-  padding: 4px;
-  background: var(--bg);
+  border: 4px solid var(--accent);
+  background: var(--paper);
+}
+
+.education > div {
+  padding: 0.9rem 1.1rem;
+  background: var(--accent-3-soft);
+  border-left: 4px solid var(--accent-3);
 }
 
 .education h3 {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
 }
 
 .contact {
@@ -588,6 +768,10 @@ button.skill[aria-pressed='true']::before {
 
 .contact-list {
   margin: 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  align-self: start;
 }
 
 .contact-list > div + div {
@@ -597,6 +781,8 @@ button.skill[aria-pressed='true']::before {
 .contact-list dd {
   margin: 0;
   font-size: 1.1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .contact-form label {
@@ -612,9 +798,9 @@ button.skill[aria-pressed='true']::before {
   width: 100%;
   font: inherit;
   color: var(--text);
-  background: var(--bg);
+  background: var(--paper);
   border: 1px solid var(--muted);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 0.55rem 0.7rem;
   margin: 0 0 1rem;
 }
@@ -632,44 +818,54 @@ button.skill[aria-pressed='true']::before {
 
 .site-footer {
   margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: var(--hero-bg);
+  border-top: 4px solid var(--hero-cta);
+  color: var(--hero-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  max-width: var(--page-width);
+  margin: 0 auto;
 }
 
 /* Résumé page */
 
 .resume {
   max-width: 50rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
-  background: var(--bg);
+  margin: 2rem auto 3rem;
+  padding: 2rem 1.75rem 2.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
   font-size: 0.98rem;
 }
 
 .resume-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.75rem 1.25rem;
   align-items: center;
   margin-bottom: 2rem;
 }
 
 .resume h1 {
-  font-size: 2.2rem;
+  font-size: 2.3rem;
+  color: var(--accent);
 }
 
 .resume h2 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  color: var(--accent);
   margin: 1.6rem 0 0.6rem;
   padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--accent);
 }
 
 .resume h3 {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
 }
 
@@ -697,7 +893,7 @@ button.skill[aria-pressed='true']::before {
 }
 
 .resume-skills dt {
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 0.5rem;
 }
 
@@ -745,7 +941,7 @@ button.skill[aria-pressed='true']::before {
 
   .facts > div {
     padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--hero-line);
   }
 
   .facts > div:nth-child(odd) {
@@ -768,8 +964,23 @@ button.skill[aria-pressed='true']::before {
     grid-template-columns: 1fr;
   }
 
+  .role-head .pill {
+    justify-self: start;
+  }
+
+  .role {
+    padding-left: 0.9rem;
+  }
+
   .about .photo {
     order: -1;
+  }
+
+  .resume {
+    margin: 0;
+    padding: 1.5rem 1rem 2rem;
+    border-left: 0;
+    border-right: 0;
   }
 }
 
@@ -781,6 +992,7 @@ button.skill[aria-pressed='true']::before {
   .flow rect,
   .flow line {
     stroke-dashoffset: 0;
+    fill-opacity: 1;
   }
 
   .flow text,
@@ -799,6 +1011,7 @@ button.skill[aria-pressed='true']::before {
   :root,
   [data-theme='dark'] {
     --bg: #ffffff;
+    --paper: #ffffff;
     --surface: #ffffff;
     --text: #000000;
     --muted: #333333;
@@ -822,7 +1035,13 @@ button.skill[aria-pressed='true']::before {
 
   .resume {
     max-width: none;
+    margin: 0;
     padding: 0;
+    border: 0;
+  }
+
+  .resume h2 {
+    border-bottom-width: 1px;
   }
 
   .resume a {

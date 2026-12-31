@@ -10,9 +10,9 @@ function ResumePage() {
     <main className="resume">
       <div className="resume-toolbar no-print">
         <button type="button" className="button button-primary" onClick={() => window.print()}>
-          Print or save as PDF
+          Print or Save as PDF
         </button>
-        <a href={import.meta.env.BASE_URL}>Back to the portfolio</a>
+        <a href={import.meta.env.BASE_URL}>Back to the Portfolio</a>
       </div>
 
       <h1>{profile.name}</h1>
@@ -52,7 +52,7 @@ function ResumePage() {
             {role.company}, {role.location}
           </h3>
           <p className="resume-contact">
-            {[role.title, role.period, `${role.domain} domain`].filter(Boolean).join(' · ')}
+            {[role.title, role.period, `${role.domain} Domain`].filter(Boolean).join(' · ')}
           </p>
           <ul>
             {role.statements.map((statement) => (
