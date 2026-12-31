@@ -28,7 +28,7 @@ export type Project = {
 };
 
 // "figure" is optional: add a measured result such as 'About 40% Faster' when you have one.
-export type Practice = { title: string; where: string; what: string; outcome: string; figure?: string };
+export type Practice = { title: string; where: string; what: string; outcome?: string; figure?: string };
 
 export type Speedup = {
   title: string;
@@ -42,20 +42,20 @@ export const profile = {
   name: 'Sripathi Raja S',
   title: 'Senior Software Engineer',
   // The role you want to be found for. Shown at the top of the page and in the browser tab.
-  headline: 'Senior Java Developer',
+  headline: 'Senior Java Full Stack Developer',
   // Shown as a badge at the top of the page. Set to '' to hide it.
   status: 'Open to Work',
   // Shown next to the other facts when filled in, for example '30 Days' or 'Immediate'. Leave '' to hide it.
   noticePeriod: '',
-  lead: 'Senior Java developer with 7+ years of experience in Spring Boot and microservices. I build backends that stay fast and stable in production, and I recently designed and shipped two generative AI systems with Spring AI: a document question-answering (RAG) system and an AI agent that calls tools through an MCP server.',
+  lead: 'Senior Java full stack developer with 7+ years of experience: Spring Boot and microservices on the back end, React on the front end. I build features end to end, from the database and REST APIs to the screens that use them, and I recently designed and shipped two generative AI systems with Spring AI: a document question-answering (RAG) system and an AI agent that calls tools through an MCP server.',
   facts: [
-    { label: 'Experience', value: '7+ Years' },
+    { label: 'Experience', value: '7+ Years in Java, React Since 2021' },
     { label: 'Domains', value: 'Banking, Healthcare, Retail' },
     { label: 'Based In', value: 'Chennai, India' },
-    { label: 'Open To', value: 'Senior Java Roles Anywhere in India, Remote or with Relocation' },
+    { label: 'Open To', value: 'Senior Full Stack Roles Anywhere in India, Remote or with Relocation' },
   ],
   about: [
-    'I am a backend engineer who likes taking a problem from a blank page to production. I have built services from scratch, moved older systems to the cloud, and made slow things measurably faster.',
+    'I am a full stack developer with a strong Java back-end core. I like taking a feature from a blank page to production: the data model, the services and the React screens on top. I have built services from scratch, moved older systems to the cloud, and made slow things measurably faster.',
     'People I work with rely on me to learn a new area quickly and to stay with a production problem until it is fixed. I also enjoy helping newer engineers find their feet, from understanding the business to getting their code through review.',
   ],
   // Put a file with this name in the public folder. If it is missing, no photo is shown.
@@ -117,6 +117,24 @@ export const projects: Project[] = [
       { id: 'system', label: 'System', detail: 'An internal business system returns the data.' },
       { id: 'reply', label: 'Answer', detail: 'The result is rewritten in plain language.' },
     ],
+  },
+];
+
+export const frontend: Practice[] = [
+  {
+    title: 'Screens and Components',
+    where: 'Quantiphi and Techstar',
+    what: 'Whole screens built from reusable React components, using functional components and hooks: forms with validation, tables, and search and filter views.',
+  },
+  {
+    title: 'State, Routing and Data',
+    where: 'Quantiphi and Techstar',
+    what: 'Shared state with Redux and React Context, navigation with React Router, and REST calls through Axios to the Spring Boot services behind the screens.',
+  },
+  {
+    title: 'Front-End Quality',
+    where: 'Quantiphi and Techstar',
+    what: 'Unit tests with Jest and React Testing Library, fixes for defects raised by testers and users, and reviews of front-end pull requests.',
   },
 ];
 
@@ -183,7 +201,9 @@ export const roles: Role[] = [
       { id: 'c10', text: 'Trace and resolve production issues, with causes ranging from incorrect query logic to invalid reference data and third-party service failures.' },
       { id: 'c17', text: 'Write JUnit and Mockito unit tests for every service I build, a practice I have kept through all three roles.' },
       { id: 'c16', text: 'Use AI coding assistants to speed up coding, debugging and troubleshooting.' },
-      { id: 'c11', text: 'Contributed forms, validation and new components to the React front end, working alongside front-end developers.' },
+      { id: 'c11', text: 'Build React screens with the front-end team, using functional components and hooks: reusable components, forms with validation, and search and list views, connected to the REST APIs I write.' },
+      { id: 'c18', text: 'Manage shared state with Redux and React Context, handle navigation with React Router, and call services with Axios.' },
+      { id: 'c19', text: 'Write front-end unit tests with Jest and React Testing Library, fix reported UI defects and review front-end pull requests.' },
     ],
   },
   {
@@ -193,6 +213,7 @@ export const roles: Role[] = [
     domain: 'Healthcare and Life Sciences',
     statements: [
       { id: 'q1', text: 'Built several microservices as part of migrating an on-premises monolith to a cloud architecture on Google Kubernetes Engine.' },
+      { id: 'q9', text: 'Built React screens and reusable components for the application and connected them to the microservices I developed.' },
       { id: 'q6', text: 'Made a join-heavy search API about 70% faster with a PostgreSQL materialised view, refreshed outside working hours and when the data changes.' },
       { id: 'q7', text: 'Isolated CPU-intensive image processing on a dedicated fixed thread pool, which stopped it from exhausting memory for the rest of the application and avoided the cost of creating a thread per task.' },
       { id: 'q8', text: 'Used Kafka to pass events between services.' },
@@ -258,9 +279,27 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    title: 'Front End',
+    note: 'React since 2021, alongside the Java services behind each screen.',
+    tone: 'amber',
+    skills: [
+      { name: 'React', evidence: ['c11', 'c18', 'q9'] },
+      { name: 'JavaScript (ES6+)', evidence: ['c11', 'q9'] },
+      { name: 'React Hooks', evidence: ['c11'] },
+      { name: 'Redux and Context API', evidence: ['c18'] },
+      { name: 'React Router', evidence: ['c18'] },
+      { name: 'Axios and REST Integration', evidence: ['c18', 'c11'] },
+      { name: 'Forms and Validation', evidence: ['c11'] },
+      { name: 'Jest and React Testing Library', evidence: ['c19'] },
+      { name: 'HTML5 and CSS3', evidence: [] },
+      { name: 'Bootstrap and Tailwind CSS', evidence: [] },
+      { name: 'npm and Build Tools', evidence: [] },
+    ],
+  },
+  {
     title: 'Generative AI',
     note: 'Two systems designed, built and running in production.',
-    tone: 'amber',
+    tone: 'blue',
     skills: [
       { name: 'Generative AI and LLMs', evidence: ['c1', 'c2'] },
       { name: 'AI Agents', evidence: ['c2'] },
@@ -277,10 +316,8 @@ export const skillGroups: SkillGroup[] = [
     note: 'Used on real work, in a supporting capacity.',
     tone: 'slate',
     skills: [
-      { name: 'React', evidence: ['c11'] },
       { name: 'Kafka', evidence: ['q8'] },
       { name: 'RabbitMQ', evidence: ['c7'] },
-      { name: 'TypeScript and JavaScript', evidence: [] },
       { name: 'MongoDB', evidence: [] },
       { name: 'Kubernetes Deployments', evidence: [] },
       { name: 'CI/CD Pipelines', evidence: [] },

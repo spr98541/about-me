@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { practices, projects, speedupNote, speedups, type Project } from '../content';
+import { frontend, practices, projects, speedupNote, speedups, type Practice, type Project } from '../content';
 import { useInView } from '../hooks';
 import { percentFaster } from '../lib/evidence';
 import { FlowDiagram } from './FlowDiagram';
@@ -25,19 +25,19 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-function Practices() {
+function PracticeBlock({ label, title, items }: { label: string; title: string; items: Practice[] }) {
   return (
     <article className="practices">
-      <p className="label">Concurrency</p>
-      <h3>Threading Choices That Kept Systems Fast and Stable</h3>
+      <p className="label">{label}</p>
+      <h3>{title}</h3>
       <div className="practice-list">
-        {practices.map((item) => (
+        {items.map((item) => (
           <div key={item.title} className="practice">
             <p className="label">{item.where}</p>
             <h4>{item.title}</h4>
             {item.figure && <p className="practice-figure">{item.figure}</p>}
             <p>{item.what}</p>
-            <p className="practice-outcome">{item.outcome}</p>
+            {item.outcome && <p className="practice-outcome">{item.outcome}</p>}
           </div>
         ))}
       </div>
@@ -82,10 +82,15 @@ function Speedups() {
 export function Work() {
   return (
     <>
+      <PracticeBlock label="Full Stack" title="React Front Ends for the Services I Build" items={frontend} />
       {projects.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}
-      <Practices />
+      <PracticeBlock
+        label="Concurrency"
+        title="Threading Choices That Kept Systems Fast and Stable"
+        items={practices}
+      />
       <Speedups />
     </>
   );
