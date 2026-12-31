@@ -912,6 +912,11 @@ button.skill[aria-pressed='true']::before {
     position: static;
   }
 
+  .site-nav {
+    order: 3;
+    width: 100%;
+  }
+
   .sheet-head {
     grid-template-columns: 1fr;
   }
