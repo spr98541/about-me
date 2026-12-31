@@ -40,7 +40,9 @@ export function useInView<T extends Element>() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 },
+      // Trigger on the first pixel past the bottom tenth of the screen. A fraction of the
+      // element would never be reached when the element is taller than the screen.
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     );
     observer.observe(node);
     return () => observer.disconnect();
