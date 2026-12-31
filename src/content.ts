@@ -255,6 +255,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'SQL', evidence: ['c4', 'q6'] },
       { name: 'SQL Tuning', evidence: ['c4', 'q6'] },
       { name: 'PostgreSQL', evidence: ['q6'] },
+      { name: 'MongoDB and NoSQL', evidence: [] },
       { name: 'Redis', evidence: ['c6', 'c13'] },
       { name: 'Messaging', evidence: ['c7', 'c6'] },
       { name: 'Apigee', evidence: ['c8'] },
@@ -318,7 +319,6 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'Kafka', evidence: ['q8'] },
       { name: 'RabbitMQ', evidence: ['c7'] },
-      { name: 'MongoDB', evidence: [] },
       { name: 'Kubernetes Deployments', evidence: [] },
       { name: 'CI/CD Pipelines', evidence: [] },
     ],
