@@ -31,10 +31,19 @@ npm test           # unit tests
 npm run build      # type-check and build into dist/
 ```
 
+## Profiles
+
+The repository holds two versions of the profile:
+
+- `master`: the Java back-end profile ("Senior Java Developer").
+- `fs-skills`: the full-stack profile ("Senior Java Full Stack Developer"), with the React work and front-end skills brought forward.
+
+Shared fixes should be made on `master` and merged into `fs-skills`.
+
 ## Deploy
 
-- **Vercel (live site):** import this repository at vercel.com. The defaults work: build command `npm run build`, output folder `dist`. Enable Web Analytics in the project settings for visitor statistics, and add a custom domain under Domains when you have one.
-- **GitHub Pages (preview):** every push to `master` is type-checked, tested and built by [the CI workflow](./.github/workflows/ci.yml), then published as a preview. This needs Pages enabled once: Settings → Pages → Source → GitHub Actions.
+- **Vercel (live site):** import this repository at vercel.com. The defaults work: build command `npm run build`, output folder `dist`. Enable Web Analytics in the project settings for visitor statistics, and add a custom domain under Domains when you have one. Vercel gives every branch its own address, so pick the branch you want as the production branch.
+- **GitHub Pages (preview):** every push to `master` or `fs-skills` is type-checked, tested and built by [the CI workflow](./.github/workflows/ci.yml), then published as a preview: `master` at `/about-me/` and `fs-skills` at `/about-me/fs/`. This needs Pages enabled once: Settings → Pages → Source → GitHub Actions.
 
 ## Pages
 

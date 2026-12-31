@@ -2,8 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, fs-skills]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,11 +27,14 @@ jobs:
       - run: npm run build
 
   # A preview copy on GitHub Pages. The live site is deployed by Vercel.
+  # Only master may deploy to Pages, so it publishes both profiles:
+  # master at /about-me/ and the fs-skills branch at /about-me/fs/.
   preview:
     needs: verify
-    if: github.event_name == 'push'
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -47,9 +51,43 @@ jobs:
           BASE_PATH: /about-me/
           VITE_CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           VITE_CONTACT_PHONE: ${{ secrets.CONTACT_PHONE }}
+      - id: fs
+        name: Check for the full-stack branch
+        run: |
+          if git ls-remote --exit-code --heads origin fs-skills > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.fs.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: fs-skills
+          path: fs-src
+      - if: steps.fs.outputs.exists == 'true'
+        name: Build the full-stack profile
+        working-directory: fs-src
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          cp -r dist ../dist/fs
+        env:
+          BASE_PATH: /about-me/fs/
+          VITE_CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          VITE_CONTACT_PHONE: ${{ secrets.CONTACT_PHONE }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
       - id: deploy
         uses: actions/deploy-pages@v4
+
+  # A push to fs-skills cannot deploy to Pages itself, so it asks master to rebuild the preview.
+  refresh-preview:
+    needs: verify
+    if: github.ref == 'refs/heads/fs-skills' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref master
+        env:
+          GH_TOKEN: ${{ github.token }}
